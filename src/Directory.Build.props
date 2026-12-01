@@ -13,6 +13,8 @@
     <TreatWarningsAsErrors Condition="'$(CI)' == 'true'">true</TreatWarningsAsErrors>
     <!-- the built-in word lists are English, so .NET doesn't look for translated resources (CA1824) -->
     <NeutralLanguage>en</NeutralLanguage>
+    <!-- marks the packages as AOT and trim safe, and turns on the trim and AOT analyzers -->
+    <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
 
   <!-- Enable Internal Testing -->
