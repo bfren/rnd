@@ -6,6 +6,12 @@ Entries up to 10.4.0 come from the GitHub release notes. The 11.0.0 entry comes 
 
 ## [Unreleased]
 
+## [11.0.1] - 2026-12-01
+
+### Changed
+
+- `Rnd` and `Rnd.Sodium` declare that they are AOT and trim compatible (`IsAotCompatible`). They already worked under Native AOT, so behaviour is unchanged.
+
 ## [11.0.0] - 2026-11-26
 
 ### Changed
@@ -435,7 +441,8 @@ Entries up to 10.4.0 come from the GitHub release notes. The 11.0.0 entry comes 
 
 First release as `Rnd`. It began as [Jeebs.Random](https://github.com/bfren/jeebs/tree/v7.2.2/src/Jeebs.Random), part of [Jeebs](https://github.com/bfren/jeebs), and from v8 has its own repo. Its only dependency is [MaybeF](https://github.com/bfren/maybe).
 
-[Unreleased]: https://github.com/bfren/rnd/compare/v11.0.0...HEAD
+[Unreleased]: https://github.com/bfren/rnd/compare/v11.0.1...HEAD
+[11.0.1]: https://github.com/bfren/rnd/compare/v11.0.0...v11.0.1
 [11.0.0]: https://github.com/bfren/rnd/compare/v10.4.0...v11.0.0
 [10.4.0]: https://github.com/bfren/rnd/compare/v10.3.0...v10.4.0
 [10.3.0]: https://github.com/bfren/rnd/compare/v10.2.9...v10.3.0
