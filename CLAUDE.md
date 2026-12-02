@@ -11,11 +11,10 @@ Published on [NuGet](https://www.nuget.org/packages/rnd/). User documentation is
 
 ## Shared rules
 
-The shared bfren .NET rules (build and test, EditorConfig, style checking, layout, culture, tests, before acting) come from the `dotnet` plugin in [bfren/dotnet](https://github.com/bfren/dotnet), turned on in `.claude/settings.json`. This file adds only what is specific to Rnd.
+The shared bfren .NET rules come from the `dotnet` plugin in [bfren/dotnet](https://github.com/bfren/dotnet), turned on in `.claude/settings.json`. This file adds only what is specific to Rnd.
 
-- The solution is `RndF.slnx`. CI calls the shared `test.yml` with `style: false`, so the build is the only style check.
-- The test projects are excluded from Release builds of the solution, so run tests in Debug.
-- File header: every C# file starts with the two-line `// Rnd: …` / `// Copyright (c) bfren …` header (IDE0073, an error in `src`).
+- The solution is `RndF.slnx`.
+- File header: `// Rnd: Random Value Generators for .NET` / `// Copyright (c) bfren - licensed under https://mit.bfren.dev/2021`.
 
 ## Supported .NET Versions
 
