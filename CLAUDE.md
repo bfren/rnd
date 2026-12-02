@@ -13,16 +13,13 @@ Published on [NuGet](https://www.nuget.org/packages/rnd/). User documentation is
 
 The shared bfren .NET rules come from the `dotnet` plugin in [bfren/dotnet](https://github.com/bfren/dotnet), turned on in `.claude/settings.json`. This file adds only what is specific to Rnd.
 
-- The solution is `RndF.slnx`.
-- File header: `// Rnd: Random Value Generators for .NET` / `// Copyright (c) bfren - licensed under https://mit.bfren.dev/2021`.
-
 ## Supported .NET Versions
 
 Rnd targets **.NET 8, 9, 10 and 11** (`net8.0;net9.0;net10.0;net11.0`, set in `src/Directory.Build.props` and `tests/Directory.Build.props`). Tests run on every target framework. `global.json` pins the .NET 11 SDK (11.0.100, `rollForward: latestFeature`).
 
 ## XML Doc Comments
 
-Use the `xml-docs` skill. `GenerateDocumentationFile` is on for every build (`src/Directory.Build.props`), and the generated files are `bin/Debug/net10.0/RndF.xml` and `RndF.Sodium.xml`. Some behaviour is intended, not a bug. Document it, don't report it:
+Use the `xml-docs` skill. `GenerateDocumentationFile` is on for every build (`src/Directory.Build.props`), and the generated files are `bin/Debug/<tfm>/RndF.xml` and `RndF.Sodium.xml`, one per target framework. Some behaviour is intended, not a bug. Document it, don't report it:
 
 - The number properties on `Rnd` (`Rnd.Int`, `Rnd.Lng`, `Rnd.UInt32`, `Rnd.Double` and the rest) return values between `10000` and `19999` inclusive, not the full range. Callers (for example `Wrap.Testing.IdGenerator`) rely on these small values. The `NumberF.Get*()` methods give the full range.
 - Every function draws its bytes from `Rnd.Generator` except `GuidF.Get`, which calls `Guid.NewGuid`.
@@ -61,24 +58,7 @@ Use the `xml-docs` skill. `GenerateDocumentationFile` is on for every build (`sr
 
 ## Guidelines for Changes
 
-### When Adding Features
-
-1. Add to the matching `Functions/<Type>F` folder, or `Rnd*.cs` for a shortcut property
-2. Add corresponding tests
-3. Build with `-warnaserror` and fix every warning
-4. Ensure all tests pass on every target framework
-
-### When Fixing Bugs
-
-1. Add a test case that reproduces the bug first, and check that it fails
-2. Fix the bug in the implementation
-3. Verify the test passes
-4. Run full test suite to check for regressions
-
-### When Updating Dependencies
-
-- Changes to Directory.Packages.props affect all projects
-- Verify all tests pass after dependency updates
+Add a feature to the matching `Functions/<Type>F` folder, or `Rnd*.cs` for a shortcut property, with tests.
 
 ## License
 
