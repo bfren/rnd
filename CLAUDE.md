@@ -19,7 +19,7 @@ The shared bfren .NET rules (build and test, EditorConfig, style checking, layou
 
 ## Supported .NET Versions
 
-Rnd targets **.NET 8, 9, 10 and 11** (`net8.0;net9.0;net10.0;net11.0`, set in `src/Directory.Build.props` and `tests/Directory.Build.props`). Tests run on every target framework. `global.json` sets the test runner only and does not pin an SDK, so the installed SDK must support .NET 11.
+Rnd targets **.NET 8, 9, 10 and 11** (`net8.0;net9.0;net10.0;net11.0`, set in `src/Directory.Build.props` and `tests/Directory.Build.props`). Tests run on every target framework. `global.json` pins the .NET 11 SDK (11.0.100, `rollForward: latestFeature`).
 
 ## XML Doc Comments
 
