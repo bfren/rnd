@@ -49,8 +49,8 @@
 
   <!-- Import Files -->
   <ItemGroup Label="Files" Condition="'$(Configuration)'=='Release'">
-    <None Include="$(LogoPath)" Pack="true" PackagePath="/"/>
     <None Include="$(LicencePath)" Pack="true" PackagePath="/"/>
+    <None Include="$(LogoPath)" Pack="true" PackagePath="/"/>
     <None Include="$(ReadmePath)" Pack="true" PackagePath="/"/>
   </ItemGroup>
 
@@ -60,7 +60,7 @@
   </PropertyGroup>
 
   <!-- Package Configuration -->
-  <PropertyGroup Label="Package">
+  <PropertyGroup Label="Package Configuration">
     <Authors>bfren</Authors>
     <Company>bfren.dev</Company>
     <Copyright>Copyright © bfren.dev 2021-$([System.DateTime]::Now.ToString(yyyy))</Copyright>
