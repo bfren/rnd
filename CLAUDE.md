@@ -33,7 +33,6 @@ Use the `xml-docs` skill. `GenerateDocumentationFile` is on for every build (`sr
   │   ├── Exceptions/      # Exceptions thrown by the generators
   │   ├── Extensions/      # Array extensions (Shuffle)
   │   ├── Functions/       # Rnd.BooleanF, ByteF, CharF, DateF, DateTimeF, GuidF, NumberF, StringF, TimeF
-  │   ├── Properties/      # Word lists (Resources.resx; Resources.Designer.cs is generated)
   │   └── Rnd*.cs          # Rnd shortcut properties (Rnd.Int, Rnd.Str, Rnd.Guid…) and Rnd.For
   └── RndF.Sodium/         # libsodium IRng (package Rnd.Sodium)
 
@@ -49,6 +48,7 @@ Use the `xml-docs` skill. `GenerateDocumentationFile` is on for every build (`sr
 - **One source of bytes**: `Rnd.Generator` (an `IRng`, default `DefaultRng` using `RandomNumberGenerator`) supplies every random byte. Implement `IRng.Fill(Span<byte>)` to avoid an allocation per call.
 - **Integers**: `NumberF.GetInRange` draws uniformly without modulo bias. Public `NumberF.Get*` methods check their arguments and then call it.
 - **Floating point**: `NumberF.Get()` returns `0` to `1` inclusive and the `GetSingle`/`GetDouble` methods scale it.
+- **Word lists**: embedded directly as `EmbeddedResource`s, not through a `.resx`. On macOS, C# Dev Kit regenerates `Resources.Designer.cs` without `ResXFileRef` entries, even with forward-slash paths (#291).
 - **Shortcut properties**: the `Rnd` properties (`Rnd.Int`, `Rnd.Str`, `Rnd.Pass`…) are for tests and keep values small and readable.
 
 ### Testing
