@@ -4,6 +4,7 @@
     <PackageId>Rnd</PackageId>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Not a .resx: C# Dev Kit on macOS empties the designer file for ResXFileRef entries - #291 -->
     <EmbeddedResource Include="eff-long-word-list.txt;eff-short-word-list.txt" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>
