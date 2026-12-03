@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Immutable;
+using System.IO;
 
 namespace RndF;
 
@@ -18,7 +19,7 @@ public static partial class Rnd
 		/// See https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases.
 		/// </remarks>
 		public static readonly Lazy<ImmutableArray<string>> ShortWordList = new(
-			() => GetWordList(Properties.Resources.eff_short_word_list)
+			() => GetWordList(ReadWordList("eff-short-word-list.txt"))
 		);
 
 		/// <summary>
@@ -29,8 +30,22 @@ public static partial class Rnd
 		/// See https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases.
 		/// </remarks>
 		public static readonly Lazy<ImmutableArray<string>> LongWordList = new(
-			() => GetWordList(Properties.Resources.eff_long_word_list)
+			() => GetWordList(ReadWordList("eff-long-word-list.txt"))
 		);
+
+		/// <summary>
+		/// Read a word list embedded in this assembly.
+		/// </summary>
+		/// <param name="fileName">Name of the embedded word list file, e.g. eff-long-word-list.txt.</param>
+		/// <returns>Contents of the word list file.</returns>
+		/// <exception cref="InvalidOperationException">No word list called <paramref name="fileName"/> is embedded.</exception>
+		internal static string ReadWordList(string fileName)
+		{
+			using var stream = typeof(Rnd).Assembly.GetManifestResourceStream(fileName)
+				?? throw new InvalidOperationException($"Word list '{fileName}' is not embedded.");
+			using var reader = new StreamReader(stream);
+			return reader.ReadToEnd();
+		}
 
 		/// <summary>
 		/// Split a comma-separated string into an array of trimmed, non-empty words.
