@@ -1,6 +1,7 @@
 <Project>
   <ItemGroup>
-    <!-- use the newest ILLink pack for every target framework, so all of them restore one version -->
+    <!-- IsAotCompatible makes the SDK reference ILLink.Tasks with a different version per target framework, which VS then lists under Consolidate;
+         use the newest pack for every target framework so they all restore one version (only the analyzers use it, as nothing here is trimmed) -->
     <KnownILLinkPack Update="Microsoft.NET.ILLink.Tasks" ILLinkPackVersion="$(BundledNETCoreAppPackageVersion)" />
   </ItemGroup>
 </Project>
