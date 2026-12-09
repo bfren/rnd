@@ -15,6 +15,7 @@
   <Folder Name="/src/">
     <File Path="src/.editorconfig" />
     <File Path="src/Directory.Build.props" />
+    <File Path="src/Directory.Build.targets" />
     <Project Path="src/RndF.Sodium/RndF.Sodium.csproj" />
     <Project Path="src/RndF/RndF.csproj" />
   </Folder>
