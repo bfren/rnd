@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup>
+    <!-- use the newest ILLink pack for every target framework, so all of them restore one version -->
+    <KnownILLinkPack Update="Microsoft.NET.ILLink.Tasks" ILLinkPackVersion="$(BundledNETCoreAppPackageVersion)" />
+  </ItemGroup>
+</Project>
