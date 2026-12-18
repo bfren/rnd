@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Description>Cryptographically secure random value generators for Integer, DateTime, String (and Passphrase), Guid, and Byte types.</Description>
+    <Description>libsodium random number generator for Rnd, using Sodium.Core.</Description>
     <PackageId>Rnd.Sodium</PackageId>
   </PropertyGroup>
   <ItemGroup>
