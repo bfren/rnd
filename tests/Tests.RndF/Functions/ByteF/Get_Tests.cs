@@ -31,8 +31,8 @@ public class Get_Tests
 		var iterations = 10000;
 
 		// Act
-		var result = Rnd.For(iterations, () => Rnd.ByteF.Get(4))
-			.Distinct().Count();
+		var result = Rnd.For(iterations, () => Rnd.ByteF.Get(8))
+			.Select(Convert.ToHexString).Distinct().Count();
 
 		// Assert
 		Assert.Equal(iterations, result);

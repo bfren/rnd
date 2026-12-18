@@ -7,7 +7,7 @@ namespace RndF.Rnd_Tests;
 public class Generator_Routing_Tests
 {
 	public static TheoryData<string> Functions =>
-		["Flip", "Date", "DateTime", "Time", "Shuffle", "Double"];
+		["Flip", "Date", "DateTime", "Time", "Shuffle", "Bytes", "Double"];
 
 	[Theory]
 	[MemberData(nameof(Functions))]
@@ -30,6 +30,9 @@ public class Generator_Routing_Tests
 
 			"Shuffle" =>
 				() => _ = Rnd.For(3, i => i).Shuffle(),
+
+			"Bytes" =>
+				() => _ = Rnd.ByteF.Get(8),
 
 			_ =>
 				() => _ = Rnd.Double
