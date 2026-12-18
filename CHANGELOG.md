@@ -6,6 +6,16 @@ Entries up to 10.4.0 come from the GitHub release notes. The 11.0.0 entry comes 
 
 ## [Unreleased]
 
+### Changed
+
+- `StringF.ShortWordList` has 1,293 words instead of 1,296: `anaesthesia`, `liquorice` and `oesophagus` are removed, because each shared its first three letters with another word.
+- `StringF.Get` and `Rnd.Str` draw fewer random numbers, so long strings take about half the time.
+- The `Rnd.Sodium` package description says that it uses libsodium.
+
+### Fixed
+
+- `StringF.Passphrase` throws `InvalidPassphraseException` for a default `ImmutableArray<string>` word list, instead of `InvalidOperationException`.
+
 ## [11.0.2] - 2026-12-09
 
 ### Changed
