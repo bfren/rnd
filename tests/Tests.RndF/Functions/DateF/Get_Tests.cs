@@ -6,16 +6,18 @@ namespace RndF.Rnd_Tests.DateF_Tests;
 public class Get_Tests
 {
 	[Fact]
-	public void Returns_Date_Between_Min_And_Max_Year() =>
-		Helpers.CheckBounds(Rnd.DateF.Get, d => d.Year, 1, 10000);
+	public void Covers_The_Whole_Range()
+	{
+		// Arrange
+		var iterations = 100000;
 
-	[Fact]
-	public void Returns_Date_Between_Min_And_Max_Month() =>
-		Helpers.CheckBounds(Rnd.DateF.Get, d => d.Month, 1, 13);
+		// Act
+		var result = Rnd.For(iterations, Rnd.DateF.Get);
 
-	[Fact]
-	public void Returns_Date_Between_Min_And_Max_Day() =>
-		Helpers.CheckBounds(Rnd.DateF.Get, d => d.Day, 1, 32);
+		// Assert
+		Assert.InRange(result.Min().Year, 1, 100);
+		Assert.InRange(result.Max().Year, 9900, 9999);
+	}
 
 	[Fact]
 	public void Returns_The_31st_As_Often_As_The_Calendar()

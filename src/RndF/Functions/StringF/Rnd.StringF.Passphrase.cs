@@ -86,8 +86,8 @@ public static partial class Rnd
 		/// </param>
 		/// <returns>Random passphrase.</returns>
 		/// <exception cref="InvalidPassphraseException">
-		/// <paramref name="wordList"/> is <see langword="null"/>, empty or contains a <see langword="null"/> or empty
-		/// word, or <paramref name="numberOfWords"/> is out of range.
+		/// <paramref name="wordList"/> is <see langword="null"/>, a default <see cref="ImmutableArray{T}"/>, empty or
+		/// contains a <see langword="null"/> or empty word, or <paramref name="numberOfWords"/> is out of range.
 		/// </exception>
 		public static string Passphrase(
 			IReadOnlyList<string> wordList,
@@ -97,8 +97,8 @@ public static partial class Rnd
 			bool includeNumber
 		)
 		{
-			// Word list cannot be null
-			if (wordList is null)
+			// Word list cannot be null (a default ImmutableArray has no list inside it)
+			if (wordList is null or ImmutableArray<string> { IsDefault: true })
 			{
 				throw InvalidPassphraseException.WordListCannotBeNull();
 			}

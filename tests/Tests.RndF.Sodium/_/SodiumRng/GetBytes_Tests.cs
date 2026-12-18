@@ -45,7 +45,8 @@ public class GetBytes_Tests
 		var iterations = 100;
 
 		// Act
-		var result = Rnd.For(iterations, () => rng.GetBytes(8)).Distinct().Count();
+		var result = Rnd.For(iterations, () => rng.GetBytes(8))
+			.Select(Convert.ToHexString).Distinct().Count();
 
 		// Assert
 		Assert.Equal(iterations, result);

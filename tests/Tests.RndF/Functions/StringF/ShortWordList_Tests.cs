@@ -8,7 +8,7 @@ namespace RndF.Rnd_Tests.StringF_Tests;
 
 public class ShortWordList_Tests
 {
-	public static string ShortWordListHash { get; } = "vfU56xafgYeDBBWYcvGcjd4izEn8nJaItRXsSmd8tjU=";
+	public static string ShortWordListHash { get; } = "5bCGZLgfg5HR8Prb3skf1fSzjGcgOKAgdZ347atjy+0=";
 
 	[Fact]
 	public void file_has_correct_hash()
@@ -52,5 +52,18 @@ public class ShortWordList_Tests
 		// Assert
 		Assert.Empty(invalid);
 		Assert.Equal(list.Length, list.Distinct().Count());
+	}
+
+	[Fact]
+	public void words_have_unique_three_character_prefixes()
+	{
+		// Arrange
+		var list = Rnd.StringF.ShortWordList.Value;
+
+		// Act
+		var clashes = list.GroupBy(w => w[..3]).Where(g => g.Count() > 1).Select(g => string.Join('/', g));
+
+		// Assert
+		Assert.Empty(clashes);
 	}
 }

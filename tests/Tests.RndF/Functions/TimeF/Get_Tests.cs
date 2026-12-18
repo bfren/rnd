@@ -6,20 +6,18 @@ namespace RndF.Rnd_Tests.TimeF_Tests;
 public class Get_Tests
 {
 	[Fact]
-	public void Returns_Number_Between_Min_And_Max_hour() =>
-		Helpers.CheckBounds(Rnd.TimeF.Get, t => t.Hour, 0, 24);
+	public void Covers_The_Whole_Day()
+	{
+		// Arrange
+		var iterations = 100000;
 
-	[Fact]
-	public void Returns_Number_Between_Min_And_Max_minute() =>
-		Helpers.CheckBounds(Rnd.TimeF.Get, t => t.Minute, 0, 60);
+		// Act
+		var result = Rnd.For(iterations, Rnd.TimeF.Get);
 
-	[Fact]
-	public void Returns_Number_Between_Min_And_Max_second() =>
-		Helpers.CheckBounds(Rnd.TimeF.Get, t => t.Second, 0, 60);
-
-	[Fact]
-	public void Returns_Number_Between_Min_And_Max_millisecond() =>
-		Helpers.CheckBounds(Rnd.TimeF.Get, t => t.Millisecond, 0, 1000);
+		// Assert
+		Assert.True(result.Min() < new TimeOnly(0, 10));
+		Assert.True(result.Max() > new TimeOnly(23, 50));
+	}
 
 	[Fact]
 	public void Returns_Whole_Milliseconds()

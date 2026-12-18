@@ -1,6 +1,7 @@
 // Rnd: Unit Tests
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2021
 
+using System.Collections.Immutable;
 using System.Globalization;
 using RndF.Exceptions;
 
@@ -57,6 +58,22 @@ public class Passphrase_Tests
 
 			// Assert
 			Assert.Contains(result, char.IsNumber);
+		}
+
+		[Fact]
+		public void Uses_Short_Word_List()
+		{
+			// Arrange
+			var digits = Helpers.Chars.Numbers;
+
+			// Act
+			var result = Rnd.StringF.Passphrase();
+
+			// Assert
+			Assert.All(
+				result.Split(Rnd.StringF.DefaultSeparator),
+				w => Assert.Contains(w.Trim(digits).ToLowerInvariant(), Rnd.StringF.ShortWordList.Value)
+			);
 		}
 	}
 
@@ -176,6 +193,20 @@ public class Passphrase_Tests
 			Assert.Equal(Rnd.StringF.WordListCannotBeNull, ex.Message);
 		}
 
+		[Fact]
+		public void Default_ImmutableArray_Throws_WordListCannotBeNullMsg()
+		{
+			// Arrange
+			var wordList = default(ImmutableArray<string>);
+
+			// Act
+			var result = Record.Exception(() => Rnd.StringF.Passphrase(wordList, 3, '-', Rnd.Flip, Rnd.Flip));
+
+			// Assert
+			var ex = Assert.IsType<InvalidPassphraseException>(result);
+			Assert.Equal(Rnd.StringF.WordListCannotBeNull, ex.Message);
+		}
+
 		[Theory]
 		[InlineData(true)]
 		[InlineData(false)]
@@ -261,6 +292,50 @@ public class Passphrase_Tests
 			// Assert
 			Assert.Equal(numberOfWords, result.Length);
 			Assert.Equal(numberOfWords, result.Distinct().Count());
+		}
+
+		[Fact]
+		public void Uses_Every_Word_In_The_List()
+		{
+			// Arrange
+			string[] wordList = ["a", "b", "c"];
+
+			// Act
+			var result = Rnd.For(1000, () => Rnd.StringF.Passphrase(wordList, 2, '-', false, false));
+
+			// Assert
+			Assert.All(wordList, w => Assert.Contains(result, p => p.Contains(w)));
+		}
+
+		[Fact]
+		public void IncludeNumber_Adds_Every_Digit()
+		{
+			// Arrange
+			string[] wordList = ["a", "b"];
+
+			// Act
+			var result = Rnd.For(1000, () => Rnd.StringF.Passphrase(wordList, 2, '-', false, true));
+
+			// Assert
+			Assert.All(Helpers.Chars.Numbers, n => Assert.Contains(result, p => p.Contains(n)));
+		}
+
+		[Fact]
+		public void Word_With_Number_Is_Equally_Likely_In_Every_Position()
+		{
+			// Arrange
+			string[] wordList = ["a", "b", "c", "d", "e"];
+			var counts = new int[wordList.Length];
+
+			// Act
+			for (var i = 0; i < 20_000; i++)
+			{
+				var words = Rnd.StringF.Passphrase(wordList, wordList.Length, '-', false, true).Split('-');
+				counts[Array.FindIndex(words, w => w.Any(char.IsDigit))]++;
+			}
+
+			// Assert: expect ~4,000 each (standard deviation ~57)
+			Assert.All(counts, n => Assert.InRange(n, 3_600, 4_400));
 		}
 	}
 
