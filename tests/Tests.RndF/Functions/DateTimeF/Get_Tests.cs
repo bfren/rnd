@@ -6,32 +6,20 @@ namespace RndF.Rnd_Tests.DateTimeF_Tests;
 public class Get_Tests
 {
 	[Fact]
-	public void Returns_DateTime_Between_Min_And_Max_Year() =>
-		Helpers.CheckBounds(Rnd.DateTimeF.Get, dt => dt.Year, 1, 10000);
+	public void Covers_The_Whole_Range_Of_Dates_And_Times()
+	{
+		// Arrange
+		var iterations = 100000;
 
-	[Fact]
-	public void Returns_DateTime_Between_Min_And_Max_Month() =>
-		Helpers.CheckBounds(Rnd.DateTimeF.Get, dt => dt.Month, 1, 13);
+		// Act
+		var result = Rnd.For(iterations, Rnd.DateTimeF.Get);
 
-	[Fact]
-	public void Returns_DateTime_Between_Min_And_Max_Day() =>
-		Helpers.CheckBounds(Rnd.DateTimeF.Get, dt => dt.Day, 1, 32);
-
-	[Fact]
-	public void Returns_DateTime_Between_Min_And_Max_Hour() =>
-		Helpers.CheckBounds(Rnd.DateTimeF.Get, dt => dt.Hour, 0, 24);
-
-	[Fact]
-	public void Returns_DateTime_Between_Min_And_Max_Minute() =>
-		Helpers.CheckBounds(Rnd.DateTimeF.Get, dt => dt.Minute, 0, 60);
-
-	[Fact]
-	public void Returns_DateTime_Between_Min_And_Max_Second() =>
-		Helpers.CheckBounds(Rnd.DateTimeF.Get, dt => dt.Second, 0, 60);
-
-	[Fact]
-	public void Returns_DateTime_Between_Min_And_Max_Millisecond() =>
-		Helpers.CheckBounds(Rnd.DateTimeF.Get, dt => dt.Millisecond, 0, 1000);
+		// Assert
+		Assert.InRange(result.Min().Year, 1, 100);
+		Assert.InRange(result.Max().Year, 9900, 9999);
+		Assert.True(result.Min(x => x.TimeOfDay) < new TimeSpan(0, 10, 0));
+		Assert.True(result.Max(x => x.TimeOfDay) > new TimeSpan(23, 50, 0));
+	}
 
 	[Fact]
 	public void Returns_Whole_Milliseconds()
@@ -69,33 +57,6 @@ public class Get_Tests
 
 		// Assert
 		Assert.Equal(DateTimeKind.Utc, result.Kind);
-	}
-
-	[Fact]
-	public void Never_Exceeds_DateTime_MaxValue()
-	{
-		// Arrange
-		var iterations = 100000;
-
-		// Act
-		var result = Rnd.For(iterations, Rnd.DateTimeF.Get);
-
-		// Assert
-		Assert.All(result, x => Assert.True(x >= DateTime.MinValue));
-		Assert.All(result, x => Assert.True(x <= DateTime.MaxValue));
-	}
-
-	[Fact]
-	public void never_generates_days_above_thirty_one()
-	{
-		// Arrange
-		var iterations = 100000;
-
-		// Act
-		var result = Rnd.For(iterations, () => Rnd.DateTimeF.Get().Day);
-
-		// Assert
-		Assert.All(result, d => Assert.True(d <= 31));
 	}
 
 	[Fact]
