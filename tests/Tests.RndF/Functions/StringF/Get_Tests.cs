@@ -212,5 +212,43 @@ public class Get_Tests
 			// Assert
 			Assert.All(result, c => Assert.Contains(c, allowed));
 		}
+
+		[Fact]
+		public void returns_at_least_one_character_from_each_class()
+		{
+			// Arrange
+			var iterations = 1000;
+
+			// Act
+			var result = Rnd.For(iterations, () => Get(4, Chars.All));
+
+			// Assert
+			Assert.All(result, s =>
+			{
+				Assert.Contains(s, Helpers.Chars.Numbers.Contains);
+				Assert.Contains(s, Helpers.Chars.Lowercase.Contains);
+				Assert.Contains(s, Helpers.Chars.Uppercase.Contains);
+				Assert.Contains(s, Helpers.Chars.Special.Contains);
+			});
+		}
+
+		[Fact]
+		public void each_class_is_equally_likely_in_every_position()
+		{
+			// Arrange
+			const int length = 8;
+			char[][] classes = [Helpers.Chars.Numbers, Helpers.Chars.Lowercase, Helpers.Chars.Uppercase, Helpers.Chars.Special];
+
+			// Act
+			var result = Rnd.For(40_000, () => Get(length, Chars.All));
+
+			// Assert: a tenth of the mean is more than 10 standard deviations
+			Assert.All(classes, chars =>
+			{
+				var counts = Rnd.For(length, i => result.Count(s => chars.Contains(s[i])));
+				var mean = counts.Average();
+				Assert.All(counts, n => Assert.InRange(n, mean * 0.9, mean * 1.1));
+			});
+		}
 	}
 }
