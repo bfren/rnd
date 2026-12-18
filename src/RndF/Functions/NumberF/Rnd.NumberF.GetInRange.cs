@@ -45,7 +45,7 @@ public static partial class Rnd
 		/// inclusive, using bytes from <see cref="Generator"/>.
 		/// </summary>
 		/// <remarks>
-		/// Callers must check that 0 &lt;= <paramref name="min"/> &lt; <paramref name="max"/>.
+		/// Callers must check that 0 &lt;= <paramref name="min"/> &lt;= <paramref name="max"/>.
 		/// </remarks>
 		/// <typeparam name="T">Integer type.</typeparam>
 		/// <param name="min">Minimum acceptable value.</param>

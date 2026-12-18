@@ -69,6 +69,8 @@ public static partial class Rnd
 				}
 			}
 
+			var required = count;
+
 			// Fill the rest from all the classes - if two threads build the same pool at once, both build the same array
 			var pool = Pools[(int)classes] ??= BuildPool(classes);
 			while (count < length)
@@ -76,8 +78,14 @@ public static partial class Rnd
 				result[count++] = GetOneOf(pool);
 			}
 
+			// Move the required characters to random positions (the rest are already random)
+			for (var i = 0; i < required; i++)
+			{
+				var j = NumberF.GetInRange(i, length - 1);
+				(result[i], result[j]) = (result[j], result[i]);
+			}
+
 			// Return random string
-			ArrayExtensions.ShuffleInPlace(result);
 			return new(result);
 		}
 
