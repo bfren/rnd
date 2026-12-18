@@ -6,6 +6,8 @@ Entries up to 10.4.0 come from the GitHub release notes. The 11.0.0 entry comes 
 
 ## [Unreleased]
 
+## [11.0.3] - 2026-12-18
+
 ### Changed
 
 - `StringF.ShortWordList` has 1,293 words instead of 1,296: `anaesthesia`, `liquorice` and `oesophagus` are removed, because each shared its first three letters with another word.
@@ -457,7 +459,8 @@ Entries up to 10.4.0 come from the GitHub release notes. The 11.0.0 entry comes 
 
 First release as `Rnd`. It began as [Jeebs.Random](https://github.com/bfren/jeebs/tree/v7.2.2/src/Jeebs.Random), part of [Jeebs](https://github.com/bfren/jeebs), and from v8 has its own repo. Its only dependency is [MaybeF](https://github.com/bfren/maybe).
 
-[Unreleased]: https://github.com/bfren/rnd/compare/v11.0.2...HEAD
+[Unreleased]: https://github.com/bfren/rnd/compare/v11.0.3...HEAD
+[11.0.3]: https://github.com/bfren/rnd/compare/v11.0.2...v11.0.3
 [11.0.2]: https://github.com/bfren/rnd/compare/v11.0.1...v11.0.2
 [11.0.1]: https://github.com/bfren/rnd/compare/v11.0.0...v11.0.1
 [11.0.0]: https://github.com/bfren/rnd/compare/v10.4.0...v11.0.0
