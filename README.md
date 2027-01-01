@@ -1,5 +1,7 @@
 # Rnd: Random Generators (C#)
 
+![Rnd: secure random values for .NET](https://raw.githubusercontent.com/bfren/rnd/main/artwork/banner.png)
+
 ![GitHub release (latest by date including pre-releases)](https://img.shields.io/github/v/release/bfren/rnd?include_prereleases&label=Release)
 [![Nuget](https://img.shields.io/nuget/dt/rnd?label=Downloads)](https://www.nuget.org/packages/rnd/)
 [![GitHub](https://img.shields.io/github/license/bfren/rnd?label=Licence)](https://mit.bfren.dev/2021)<br/>
