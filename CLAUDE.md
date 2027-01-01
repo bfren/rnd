@@ -49,4 +49,4 @@ For new number tests, use the shared assertions in `Helpers` (e.g. `Helpers.Chec
 
 ## License
 
-MIT - Copyright (c) 2021-2026 bfren (unless otherwise stated)
+MIT - Copyright (c) 2021-2027 bfren (unless otherwise stated)

@@ -19,4 +19,4 @@ View the [Wiki](https://github.com/bfren/rnd/wiki) for documentation.
 
 ## Copyright
 
-> Copyright (c) 2021-2026 [bfren](https://bfren.dev) (unless otherwise stated)
+> Copyright (c) 2021-2027 [bfren](https://bfren.dev) (unless otherwise stated)
