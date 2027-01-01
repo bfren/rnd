@@ -6,6 +6,10 @@ Entries up to 10.4.0 come from the GitHub release notes. The 11.0.0 entry comes 
 
 ## [Unreleased]
 
+### Changed
+
+- A new logo, which is also the icon of the NuGet packages. Unlike the old one, it is clear at small sizes.
+
 ## [11.0.3] - 2026-12-18
 
 ### Changed
